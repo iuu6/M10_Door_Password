@@ -1,0 +1,20 @@
+[package]
+name = "M10_Door_Password"
+version = "0.1.0"
+edition = "2021"
+authors = ["Kilo Code"]
+description = "四种密码生成算法的Rust实现，基于KeeLoq加密，支持UTC+8时区"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+
+[lib]
+name = "password_algorithms"
+path = "lib.rs"
+
+[[bin]]
+name = "M10_Door_Password"
+path = "main.rs"
+
+[dev-dependencies]
+# 用于测试的依赖
