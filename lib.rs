@@ -1,25 +1,44 @@
 //! 密码生成算法库
-//! 
+//!
 //! 这个库实现了四种不同的密码生成算法，都基于KeeLoq加密算法：
 //! 1. 临时密码 - 基于4秒时间窗口，有效期10分钟
-//! 2. 次数密码 - 可使用指定次数，有效期20小时  
+//! 2. 次数密码 - 可使用指定次数，有效期20小时
 //! 3. 限时密码 - 指定时长有效
 //! 4. 周期密码 - 指定时间段有效
-//! 
+//!
 //! 所有时间处理都使用UTC+8时区（北京时间）
 
+// 核心模块
 pub mod keeloq_crypto;
 pub mod temp_password;
 pub mod times_password;
 pub mod limited_password;
 pub mod period_password;
 
-// 重新导出主要的结构体和函数
+// 工具模块
+pub mod ui_utils;
+pub mod demo_framework;
+pub mod config;
+
+// 重新导出核心功能
 pub use keeloq_crypto::KeeLoqCrypto;
-pub use temp_password::{TempPasswordGenerator, generate_temp_password, verify_temp_password};
-pub use times_password::{TimesPasswordGenerator, generate_times_password, verify_times_password, check_password_remaining_time};
-pub use limited_password::{LimitedPasswordGenerator, generate_limited_password, verify_limited_password, check_limited_password_remaining_time};
-pub use period_password::{PeriodPasswordGenerator, generate_period_password, generate_period_password_from_string, verify_period_password, check_period_password_remaining_time};
+
+// 密码生成器
+pub use temp_password::TempPasswordGenerator;
+pub use times_password::TimesPasswordGenerator;
+pub use limited_password::LimitedPasswordGenerator;
+pub use period_password::PeriodPasswordGenerator;
+
+// 便捷函数
+pub use temp_password::{generate_temp_password, verify_temp_password};
+pub use times_password::{generate_times_password, verify_times_password, check_password_remaining_time};
+pub use limited_password::{generate_limited_password, verify_limited_password, check_limited_password_remaining_time};
+pub use period_password::{generate_period_password, generate_period_password_from_string, verify_period_password, check_period_password_remaining_time};
+
+// 工具功能
+pub use ui_utils::{InputHandler, MenuDisplay, Formatter, ErrorHandler};
+pub use demo_framework::DemoFramework;
+pub use config::{AppConfig, MenuOption, VerificationResult, TimeFormatter, ValidatorConfig, InputValidator};
 
 /// 密码类型枚举
 #[derive(Debug, Clone, PartialEq)]
